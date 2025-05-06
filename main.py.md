@@ -65,7 +65,7 @@ async def verificar(selfie: UploadFile = File(...), documento: UploadFile = File
         )
 
         distancia = resultado["distance"]
-        match = distancia <= 0.35
+        match = distancia <= 0.5
         return {
             "resultado": "MESMA PESSOA" if match else "NÃO É A MESMA PESSOA",
             "distancia": round(distancia, 4)
